@@ -125,7 +125,8 @@ def put(put_request: PutRequest) -> Verdict:
                 get_random_selenium(), json={
                     'auth_token': auth_token,
                     'host': put_request.hostname
-                }
+                },
+                timeout=3,
             )
             log.debug(response.text)
 
@@ -146,7 +147,7 @@ def get(get_request: GetRequest) -> Verdict:
     try:
         response = get_session_with_retry().get(
             f"http://{get_request.hostname}:{TB_API_PORT}/api/users",
-            headers={"User-Agent": get_random_user_agent(), TB_AUTH_HEADER: get_request.flag_id},
+            headers={"User-Agent": get_random_user_agent(), TB_AUTH_HEADER: get_request.flag_id.strip()},
             timeout=3
         )
 

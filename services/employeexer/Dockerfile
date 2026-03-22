@@ -5,7 +5,7 @@ COPY . /build
 WORKDIR /build
 RUN sbt dist || sbt dist || sbt dist
 
-FROM openjdk:13-jdk-alpine3.10
+FROM eclipse-temurin:8-jre-alpine
 WORKDIR /build
 COPY --from=0 /build/target/universal/employeexer-1.0-SNAPSHOT.zip /build
 RUN apk add bash && unzip employeexer-1.0-SNAPSHOT.zip && mv employeexer-1.0-SNAPSHOT /app

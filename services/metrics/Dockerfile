@@ -7,7 +7,7 @@ RUN mvn dependency:go-offline -B
 COPY . /app
 RUN mvn clean package spring-boot:repackage
 
-FROM openjdk:16-jdk-alpine
+FROM eclipse-temurin:17-jre-alpine
 COPY --from=build /app/target/app.jar /usr/app/app.jar
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","/usr/app/app.jar", "-Xmx1G"]
