@@ -1,0 +1,41 @@
+services:
+  employeexer:
+    name: Employeexer
+    checker:
+      basedir: ./checkers/employeexer
+      script: ./checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/employeexer
+  metrics:
+    name: Metrics
+    checker:
+      basedir: ./checkers/metrics
+      script: ./checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/metrics
+  spotiflag:
+    name: Spotiflag
+    checker:
+      basedir: ./checkers/spotiflag
+      script: ./checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/spotiflag
+  trackbattle:
+    name: Trackbattle
+    checker:
+      basedir: ./checkers/trackbattle
+      script: ./checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/trackbattle
+  white_album:
+    name: White Album
+    checker:
+      basedir: ./checkers/white_album
+      script: ./checker.py
+      setup: python3 -m pip install --break-system-packages -r requirements.txt
+    vuln:
+      basedir: ./services/white_album
